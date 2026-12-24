@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AiCred — One plan. Every AI app.</title>
+  <meta name="description" content="One daily credit balance for any AI app. Recharge once, log in with AiCred on any partner app, and spend credits across independent AI tools." />
+  <link rel="icon" type="image/png" href="LOGO-BLUE.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="customer">
+  <!-- Top Navigation (Non-blue surface with inset box shadow) -->
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Primary navigation">
+      <a class="brand-link" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M32 3 C36 3, 40 16, 46 22 C52 28, 61 28, 61 32 C61 36, 52 36, 46 42 C40 48, 36 61, 32 61 C28 61, 24 48, 18 42 C12 36, 3 36, 3 32 C3 28, 12 28, 18 22 C24 16, 28 3, 32 3 Z" fill="#004aad" />
+          <g fill="#e7ecff">
+            <rect x="29.5" y="16" width="5" height="5" rx="1" />
+            <rect x="24.5" y="20" width="15" height="4.5" rx="1" />
+            <rect x="21" y="24" width="6" height="5" rx="1" />
+            <rect x="24.5" y="29" width="15" height="5" rx="1" />
+            <rect x="37" y="34" width="6" height="5" rx="1" />
+            <rect x="24.5" y="39" width="15" height="4.5" rx="1" />
+            <rect x="29.5" y="43" width="5" height="5" rx="1" />
+          </g>
+        </svg>
+        <span>AiCred</span>
+        <span class="brand-sub">by SesByte</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav-links" aria-label="Toggle navigation">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+
+      <div id="primary-nav-links" class="nav-links">
+        <a class="nav-link is-active" href="index.html">Customer</a>
+        <a class="nav-link" href="provider.html">Provider</a>
+        <a class="nav-link" href="investor.html">Investor</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section (60% Primary Blue) -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            One daily credit balance for any AI app
+          </div>
+          <h1 class="hero-title">
+            One plan.<br />
+            Every <span class="accent">AI app.</span>
+          </h1>
+          <p class="hero-lead">
+            Recharge once with a daily credit plan. Log in with AiCred in any partner app and spend your credits there. No more ten subscriptions, ten bills, and ten API keys.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-accent" href="#plans">Pick a daily limit</a>
+            <a class="btn btn-outline-light" href="#how-it-works">See how it works</a>
+          </div>
+          <div class="hero-meta">
+            <span class="hero-meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12" /></svg>
+              Resets daily at midnight IST
+            </span>
+            <span class="hero-meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12" /></svg>
+              Not a wrapper—spend inside native apps
+            </span>
+            <span class="hero-meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12" /></svg>
+              Failed requests never charged
+            </span>
+          </div>
+        </div>
+
+        <!-- Hero Visual Card (Non-blue -> Inset Box Shadow) -->
+        <aside class="hero-visual" aria-label="Live AiCred wallet preview">
+          <div class="visual-header">
+            <span class="visual-title">Shared AiCred Wallet</span>
+            <span class="pill-badge">Standard Plan</span>
+          </div>
+
+          <div class="wallet-balance-box">
+            <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:12px;">
+              <div>
+                <div class="stat-label" style="margin-top:0;">Available Today</div>
+                <div class="wallet-number" id="wallet-credits-display">2,450 cr</div>
+              </div>
+              <div style="text-align:right;">
+                <span class="pill-badge pill-badge-soft" id="wallet-reset-label">Midnight IST reset</span>
+              </div>
+            </div>
+
+            <div class="wallet-order" aria-label="Credit deduction priority">
+              <span class="order-chip">1. Rollover (450 cr)</span>
+              <span class="order-chip">2. Daily (2,000 cr)</span>
+              <span class="order-chip">3. Top-up (0 cr)</span>
+            </div>
+          </div>
+
+          <div class="app-list">
+            <div class="app-row">
+              <div class="app-row-meta">
+                <strong>Indie Code Studio</strong>
+                <span>Hydrogen Flex · 1 web page build</span>
+              </div>
+              <button class="btn btn-blue" style="padding:7px 13px; font-size:0.8rem;" type="button" data-spend="123">−123 cr</button>
+            </div>
+            <div class="app-row">
+              <div class="app-row-meta">
+                <strong>Chat &amp; Research App</strong>
+                <span>Small model · 720p-like light usage</span>
+              </div>
+              <button class="btn btn-blue" style="padding:7px 13px; font-size:0.8rem;" type="button" data-spend="17">−17 cr</button>
+            </div>
+            <div class="app-row">
+              <div class="app-row-meta">
+                <strong>Agentic Builder</strong>
+                <span>Sonnet 5.5 · Heavy multi-step task</span>
+              </div>
+              <button class="btn btn-blue" style="padding:7px 13px; font-size:0.8rem;" type="button" data-spend="330">−330 cr</button>
+            </div>
+          </div>
+
+          <p class="fine-print mb-0" style="margin-top:12px;">
+            Click any partner action above to preview how one balance works across independent AI apps.
+            <button type="button" id="wallet-reset-btn" style="background:none;border:none;color:var(--blue-primary);font-weight:700;cursor:pointer;text-decoration:underline;padding:0;margin-left:4px;">Reset demo</button>
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 2: Pick a daily limit (Non-blue #e7ecff -> Inset Box Shadow) -->
+    <section id="plans" class="section">
+      <div class="container">
+        <div class="light-panel">
+          <div class="section-header">
+            <h2 class="section-title">Pick a daily limit</h2>
+            <p class="section-subtitle">
+              Credits reset at midnight IST. Skip a day and—when more than 25% of your daily limit is unused—part of what you didn't use rolls over automatically.
+            </p>
+          </div>
+
+          <!-- 2x2 Card Grid matching wireframe -->
+          <div class="grid-2">
+            <!-- Entry -->
+            <article class="inner-card plan-card">
+              <div>
+                <div class="plan-top">
+                  <div>
+                    <h3 class="plan-name">Entry</h3>
+                    <p class="plan-price">₹499 <span>/ month</span></p>
+                  </div>
+                  <span class="pill-badge pill-badge-soft">Starter</span>
+                </div>
+                <ul class="plan-specs mt-md">
+                  <li><span class="spec-label">Daily credit limit</span><span class="spec-val">400 credits / day</span></li>
+                  <li><span class="spec-label">Monthly total</span><span class="spec-val">12,000 credits</span></li>
+                  <li><span class="spec-label">Rollover rule</span><span class="spec-val">40% unused · valid 3 days</span></li>
+                  <li><span class="spec-label">Best for</span><span class="spec-val">Daily chat &amp; light coding</span></li>
+                </ul>
+              </div>
+              <a class="btn btn-blue" href="#get-in-touch" data-plan-select="Entry (₹499/mo)">Join waitlist for Entry</a>
+            </article>
+
+            <!-- Standard -->
+            <article class="inner-card plan-card is-highlighted">
+              <div>
+                <div class="plan-top">
+                  <div>
+                    <h3 class="plan-name">Standard</h3>
+                    <p class="plan-price">₹2,399 <span>/ month</span></p>
+                  </div>
+                  <span class="pill-badge">Most Popular</span>
+                </div>
+                <ul class="plan-specs mt-md">
+                  <li><span class="spec-label">Daily credit limit</span><span class="spec-val">2,000 credits / day</span></li>
+                  <li><span class="spec-label">Monthly total</span><span class="spec-val">60,000 credits</span></li>
+                  <li><span class="spec-label">Rollover rule</span><span class="spec-val">50% unused · valid 5 days</span></li>
+                  <li><span class="spec-label">Best for</span><span class="spec-val">Indie builders &amp; multi-app users</span></li>
+                </ul>
+              </div>
+              <a class="btn btn-accent" href="#get-in-touch" data-plan-select="Standard (₹2,399/mo)">Join waitlist for Standard</a>
+            </article>
+
+            <!-- Max -->
+            <article class="inner-card plan-card">
+              <div>
+                <div class="plan-top">
+                  <div>
+                    <h3 class="plan-name">Max</h3>
+                    <p class="plan-price">₹15,799 <span>/ month</span></p>
+                  </div>
+                  <span class="pill-badge pill-badge-blue">Power</span>
+                </div>
+                <ul class="plan-specs mt-md">
+                  <li><span class="spec-label">Daily credit limit</span><span class="spec-val">13,200 credits / day</span></li>
+                  <li><span class="spec-label">Monthly total</span><span class="spec-val">396,000 credits</span></li>
+                  <li><span class="spec-label">Rollover rule</span><span class="spec-val">60% unused · valid 9 days</span></li>
+                  <li><span class="spec-label">Best for</span><span class="spec-val">Heavy coding &amp; agent workflows</span></li>
+                </ul>
+              </div>
+              <a class="btn btn-blue" href="#get-in-touch" data-plan-select="Max (₹15,799/mo)">Join waitlist for Max</a>
+            </article>
+
+            <!-- 4th Card: Flexible Add-ons & Teams -->
+            <article class="inner-card plan-card">
+              <div>
+                <div class="plan-top">
+                  <div>
+                    <h3 class="plan-name">Top-ups, Passes &amp; Teams</h3>
+                    <p class="plan-price">From ₹49 <span>/ add-on</span></p>
+                  </div>
+                  <span class="pill-badge pill-badge-soft">Flexible</span>
+                </div>
+                <ul class="plan-specs mt-md">
+                  <li><span class="spec-label">Top-ups</span><span class="spec-val">₹49 (1k) · ₹239 (5k) · ₹899 (20k)</span></li>
+                  <li><span class="spec-label">Passes</span><span class="spec-val">₹129 (1-hr) · ₹1,299 (1-day)</span></li>
+                  <li><span class="spec-label">Rollover Keep-all</span><span class="spec-val">₹49 / ₹149 / ₹999 per month</span></li>
+                  <li><span class="spec-label">Team &amp; Studio</span><span class="spec-val">Pooled credits &amp; GST invoices</span></li>
+                </ul>
+              </div>
+              <a class="btn btn-light" href="#addons">Explore add-ons &amp; team packs</a>
+            </article>
+          </div>
+
+          <!-- Interactive Add-ons & Rollover Explorer -->
+          <div id="addons" class="mt-lg">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; margin-bottom:16px;">
+              <div>
+                <h3 style="margin:0; font-size:1.18rem; font-weight:800; color:var(--blue-primary);">Add-ons, Passes &amp; Team Packages</h3>
+                <p style="margin:4px 0 0; font-size:0.88rem; color:var(--blue-muted-ink);">Draft add-on options designed around your active plan or team.</p>
+              </div>
+              <div class="segmented-control" role="tablist" aria-label="Add-on categories">
+                <button class="seg-btn is-active" type="button" role="tab" aria-selected="true" data-tab-target="tab-topups">Top-ups</button>
+                <button class="seg-btn" type="button" role="tab" aria-selected="false" data-tab-target="tab-passes">Hour &amp; Day Passes</button>
+                <button class="seg-btn" type="button" role="tab" aria-selected="false" data-tab-target="tab-extensions">Validity Extensions</button>
+                <button class="seg-btn" type="button" role="tab" aria-selected="false" data-tab-target="tab-teams">Teams &amp; Studio</button>
+              </div>
+            </div>
+
+            <!-- Top-ups -->
+            <div class="tab-panel" id="tab-topups">
+              <div class="grid-3">
+                <div class="inner-card">
+                  <span class="pill-badge pill-badge-soft">Mini</span>
+                  <div class="stat-value mt-sm">₹49</div>
+                  <div class="stat-label">1,000 credits (₹0.049 / credit)</div>
+                </div>
+                <div class="inner-card">
+                  <span class="pill-badge pill-badge-soft">Boost</span>
+                  <div class="stat-value mt-sm">₹239</div>
+                  <div class="stat-label">5,000 credits (₹0.048 / credit)</div>
+                </div>
+                <div class="inner-card">
+                  <span class="pill-badge pill-badge-soft">Power</span>
+                  <div class="stat-value mt-sm">₹899</div>
+                  <div class="stat-label">20,000 credits (₹0.045 / credit)</div>
+                </div>
+              </div>
+              <p class="fine-print">Top-up credits require an active plan, stay valid until the plan expires, are spent last, never roll over, and do not count toward the 25% unused rule. Users needing extra credits regularly are better off upgrading.</p>
+            </div>
+
+            <!-- Passes -->
+            <div class="tab-panel" id="tab-passes" hidden>
+              <div class="grid-2">
+                <div class="inner-card">
+                  <span class="pill-badge pill-badge-soft">1-Hour Pass</span>
+                  <div class="stat-value mt-sm">₹129</div>
+                  <div class="stat-label">3,000 credits fair-use cap in 1 hour · Small model &amp; Hydrogen Flex</div>
+                </div>
+                <div class="inner-card">
+                  <span class="pill-badge pill-badge-soft">1-Day Pass</span>
+                  <div class="stat-value mt-sm">₹1,299</div>
+                  <div class="stat-label">30,000 credits fair-use cap in 1 day · Small model &amp; Hydrogen Flex</div>
+                </div>
+              </div>
+              <p class="fine-print">Passes give high short-burst usage without spending plan credits and can be bought with or without an active plan. Once the fair-use cap is reached, requests fall back to normal plan credits. No video or premium models; per-minute rate limit applies.</p>
+            </div>
+
+            <!-- Extensions -->
+            <div class="tab-panel" id="tab-extensions" hidden>
+              <div class="grid-2">
+                <div class="inner-card">
+                  <span class="pill-badge pill-badge-soft">Per-bucket Extension</span>
+                  <div class="stat-value mt-sm">₹0.012 / credit</div>
+                  <div class="stat-label">Minimum ₹29 (10,000 credits cost ₹120). Extends every entry currently in the bucket until plan expiry.</div>
+                </div>
+                <div class="inner-card">
+                  <span class="pill-badge pill-badge-soft">Keep-all Monthly</span>
+                  <div class="stat-value mt-sm">₹49 / ₹149 / ₹999</div>
+                  <div class="stat-label">Entry ₹49 · Standard ₹149 · Max ₹999/mo. Keeps every rollover entry created during the plan period valid until plan expiry.</div>
+                </div>
+              </div>
+              <p class="fine-print">Rollover credits normally expire after 3 days (Entry), 5 days (Standard), or 9 days (Max). Extended credits are still spent oldest first and expire when the plan ends or is cancelled.</p>
+            </div>
+
+            <!-- Teams -->
+            <div class="tab-panel" id="tab-teams" hidden>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Package</th>
+                      <th>Price</th>
+                      <th>What is included</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Team (5 to 25 seats)</strong></td>
+                      <td>₹2,399 / seat / mo + ₹4,999 platform fee</td>
+                      <td>Standard-plan credits per seat (2,000/day), pooled across the team, 50% rollover valid 5 days, admin console, per-seat caps, per-person usage view, GST invoice.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Studio (agencies, creative teams)</strong></td>
+                      <td>₹11,999 / month</td>
+                      <td>300,000 pooled credits a month covering images and budget video models (premium video is a separate pack), GST invoice.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Enterprise (larger companies)</strong></td>
+                      <td>₹0.04 / credit committed pool + custom fee</td>
+                      <td>SSO, audit logs, usage reports, SLA, data-handling terms, and Net-30 invoicing subject to approved credit limit.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="fine-print">Metering records usage only (models, token counts, timestamps) and never stores prompts or responses.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: How it works (60% Blue background + 3 Non-blue #e7ecff Inset Cards) -->
+    <section id="how-it-works" class="section blue-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">How it works</h2>
+          <p class="section-subtitle">
+            Three steps, and none of them involve a new subscription.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="step-card">
+            <span class="step-number">01</span>
+            <h3>Pick a daily credit plan</h3>
+            <p>
+              Choose Entry (₹499), Standard (₹2,399), or Max (₹15,799). One monthly payment gives you a daily credit limit instead of separate bills per AI tool.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-number is-accent">02</span>
+            <h3>Log in with AiCred anywhere</h3>
+            <p>
+              Sign in with AiCred inside any partner AI app. Lighter models use fewer credits and heavier models use more—just like streaming 720p uses less data than 4K.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-number">03</span>
+            <h3>Automatic rollover &amp; order</h3>
+            <p>
+              Credits are spent oldest rollover first, then daily credits, then top-ups. In chat apps, chat stays free within provider free tiers; failed or empty requests aren't charged.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: What a week can buy (Non-blue #e7ecff -> Inset Box Shadow) -->
+    <section id="week-capacity" class="section">
+      <div class="container">
+        <div class="light-panel">
+          <div class="capacity-header">
+            <div class="section-header" style="margin-bottom:0;">
+              <h2 class="section-title">What a week can buy</h2>
+              <p class="section-subtitle">
+                Credits are shared across apps. Switch plans to compare one week of estimated builds per model.
+              </p>
+            </div>
+
+            <div class="segmented-control" role="group" aria-label="Select plan for weekly build estimates">
+              <button class="seg-btn" type="button" data-week-plan="entry">Entry</button>
+              <button class="seg-btn is-active" type="button" data-week-plan="standard">Standard</button>
+              <button class="seg-btn" type="button" data-week-plan="max">Max</button>
+            </div>
+          </div>
+
+          <div class="capacity-list">
+            <div class="capacity-row">
+              <div class="capacity-model">
+                Small model
+                <small>Fast, lightweight builds</small>
+              </div>
+              <div class="capacity-bar-track">
+                <div class="capacity-bar-fill is-accent" id="bar-small" style="width: 100%;"></div>
+              </div>
+              <div class="capacity-output" id="out-small">424 pages (21 sites)</div>
+            </div>
+
+            <div class="capacity-row">
+              <div class="capacity-model">
+                Hydrogen Flex
+                <small>Balanced coding &amp; UI</small>
+              </div>
+              <div class="capacity-bar-track">
+                <div class="capacity-bar-fill" id="bar-flex" style="width: 48%;"></div>
+              </div>
+              <div class="capacity-output" id="out-flex">57 pages (2 sites)</div>
+            </div>
+
+            <div class="capacity-row">
+              <div class="capacity-model">
+                Hydrogen Standard
+                <small>Higher reasoning depth</small>
+              </div>
+              <div class="capacity-bar-track">
+                <div class="capacity-bar-fill" id="bar-hstd" style="width: 30%;"></div>
+              </div>
+              <div class="capacity-output" id="out-hstd">28 pages (1 site)</div>
+            </div>
+
+            <div class="capacity-row">
+              <div class="capacity-model">
+                Sonnet 5.5
+                <small>Heavy multi-step tasks</small>
+              </div>
+              <div class="capacity-bar-track">
+                <div class="capacity-bar-fill" id="bar-sonnet" style="width: 24%;"></div>
+              </div>
+              <div class="capacity-output" id="out-sonnet">21 pages (1 site)</div>
+            </div>
+          </div>
+
+          <p class="fine-print">
+            One web page is a one-shot build of about 1,000 lines of code; one website is 20 pages. Each figure assumes all weekly credits go to that one model, rounded down. Longer, multi-step, or agentic builds use credits faster. Premium video is sold as a separate pack.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Get in touch (60% Primary Blue) -->
+    <section id="get-in-touch" class="cta-section blue-section">
+      <div class="container cta-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Pre-launch Waitlist
+          </div>
+          <h2 class="section-title">Get in touch</h2>
+          <p class="section-subtitle">
+            Leave your email and the founders will write to you when AiCred opens. Tell us which AI apps you use most so we prioritize them for launch.
+          </p>
+          <div class="hero-meta mt-md">
+            <span class="hero-meta-item">Founders: Meer Azmaan Ali &amp; Hannan Ahmed Qureshi</span>
+            <span class="hero-meta-item">Indore, Madhya Pradesh, India – 452016</span>
+          </div>
+        </div>
+
+        <div class="cta-form-card">
+          <form class="form-stack" data-contact-form="customer">
+            <div>
+              <label class="field-label" for="cust-email">Email address</label>
+              <input class="inset-input" id="cust-email" name="email" type="email" placeholder="you@example.com" required />
+            </div>
+            <div class="form-row-2">
+              <div>
+                <label class="field-label" for="cust-plan">Preferred plan</label>
+                <select class="inset-input" id="cust-plan" name="plan">
+                  <option value="Standard (₹2,399/mo)">Standard (₹2,399/mo)</option>
+                  <option value="Entry (₹499/mo)">Entry (₹499/mo)</option>
+                  <option value="Max (₹15,799/mo)">Max (₹15,799/mo)</option>
+                  <option value="Team / Studio">Team / Studio</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="cust-apps">Top AI apps you use</label>
+                <input class="inset-input" id="cust-apps" name="apps" type="text" placeholder="e.g. coding tools, chat" />
+              </div>
+            </div>
+            <button class="btn btn-accent" type="submit">Notify me when AiCred opens</button>
+            <div class="form-feedback" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>AiCred by SesByte</strong> · Fintech, AI · Indore, Madhya Pradesh, India – 452016
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Customer</a>
+        <a href="provider.html">Provider</a>
+        <a href="investor.html">Investor</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AiCred for Providers — Keep your models. Gain paying users.</title>
+  <meta name="description" content="Integrate the free AiCred SDK into your AI app. Keep your own models, rates, and margins while acquiring pre-funded users." />
+  <link rel="icon" type="image/png" href="LOGO-BLUE.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="provider">
+  <!-- Top Navigation (Non-blue surface with inset box shadow) -->
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Primary navigation">
+      <a class="brand-link" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M32 3 C36 3, 40 16, 46 22 C52 28, 61 28, 61 32 C61 36, 52 36, 46 42 C40 48, 36 61, 32 61 C28 61, 24 48, 18 42 C12 36, 3 36, 3 32 C3 28, 12 28, 18 22 C24 16, 28 3, 32 3 Z" fill="#004aad" />
+          <g fill="#e7ecff">
+            <rect x="29.5" y="16" width="5" height="5" rx="1" />
+            <rect x="24.5" y="20" width="15" height="4.5" rx="1" />
+            <rect x="21" y="24" width="6" height="5" rx="1" />
+            <rect x="24.5" y="29" width="15" height="5" rx="1" />
+            <rect x="37" y="34" width="6" height="5" rx="1" />
+            <rect x="24.5" y="39" width="15" height="4.5" rx="1" />
+            <rect x="29.5" y="43" width="5" height="5" rx="1" />
+          </g>
+        </svg>
+        <span>AiCred</span>
+        <span class="brand-sub">by SesByte</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav-links" aria-label="Toggle navigation">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+
+      <div id="primary-nav-links" class="nav-links">
+        <a class="nav-link" href="index.html">Customer</a>
+        <a class="nav-link is-active" href="provider.html">Provider</a>
+        <a class="nav-link" href="investor.html">Investor</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section (60% Primary Blue) -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            For Partner AI Apps &amp; Builders
+          </div>
+          <h1 class="hero-title">
+            Keep your models.<br />
+            Gain <span class="accent">paying users.</span>
+          </h1>
+          <p class="hero-lead">
+            AiCred does not run inference and does not hold your API keys. Partner apps keep running their own models and infrastructure—we bring pre-funded users through a free, lightweight SDK.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-accent" href="#partner-apply">Become a launch partner</a>
+            <a class="btn btn-outline-light" href="#why-integrate">Why apps integrate</a>
+          </div>
+          <div class="hero-meta">
+            <span class="hero-meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12" /></svg>
+              Free SDK integration
+            </span>
+            <span class="hero-meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12" /></svg>
+              Your rate includes your profit
+            </span>
+            <span class="hero-meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12" /></svg>
+              Prompts &amp; responses never stored
+            </span>
+          </div>
+        </div>
+
+        <!-- Hero Visual Card (Non-blue -> Inset Box Shadow) -->
+        <aside class="hero-visual" aria-label="AiCred Partner SDK Preview">
+          <div class="visual-header">
+            <span class="visual-title">Partner SDK Gateway</span>
+            <div class="segmented-control" role="tablist" aria-label="SDK preview step">
+              <button class="seg-btn is-active" type="button" data-sdk-tab="sdk-check">Wallet Check</button>
+              <button class="seg-btn" type="button" data-sdk-tab="sdk-meter">Usage Meter</button>
+              <button class="seg-btn" type="button" data-sdk-tab="sdk-quotas">Plan Limits</button>
+            </div>
+          </div>
+
+          <div id="sdk-check" class="sdk-panel">
+            <pre class="code-block"><code><span class="tok-cmt">// 1. Verify user wallet before running inference</span>
+<span class="tok-key">const</span> gate = <span class="tok-key">await</span> aicred.checkWallet({
+  userToken,
+  model: <span class="tok-str">"your-model-id"</span>,
+  task: <span class="tok-str">"code_generation"</span>
+});
+
+<span class="tok-key">if</span> (!gate.allowed) <span class="tok-key">return</span> promptUpgrade(gate.reason);
+<span class="tok-cmt">// Run inference on your own infra &amp; keys</span></code></pre>
+          </div>
+
+          <div id="sdk-meter" class="sdk-panel" hidden>
+            <pre class="code-block"><code><span class="tok-cmt">// 2. Report metadata only (no prompts/responses)</span>
+<span class="tok-key">await</span> aicred.reportUsage({
+  sessionId: gate.sessionId,
+  model: <span class="tok-str">"your-model-id"</span>,
+  tokens: { input: <span class="tok-str">1420</span>, output: <span class="tok-str">3180</span> },
+  timestamp: Date.now()
+});
+<span class="tok-cmt">// AiCred deducts credits &amp; settles your full rate</span></code></pre>
+          </div>
+
+          <div id="sdk-quotas" class="sdk-panel" hidden>
+            <pre class="code-block"><code><span class="tok-cmt">// 3. Enforce your per-plan rules automatically</span>
+{
+  <span class="tok-str">"entry"</span>:    { <span class="tok-key">"imagesPerDay"</span>: 5,  <span class="tok-key">"models"</span>: [<span class="tok-str">"fast"</span>] },
+  <span class="tok-str">"standard"</span>: { <span class="tok-key">"imagesPerDay"</span>: 25, <span class="tok-key">"models"</span>: [<span class="tok-str">"fast"</span>, <span class="tok-str">"pro"</span>] },
+  <span class="tok-str">"max"</span>:      { <span class="tok-key">"imagesPerDay"</span>: 150,<span class="tok-key">"models"</span>: [<span class="tok-str">"*"</span>] }
+}</code></pre>
+          </div>
+
+          <div class="inner-card mt-md" style="padding:14px 16px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+              <div>
+                <strong style="color:var(--blue-primary); font-size:0.9rem;">Zero Prompt Logging</strong>
+                <div style="font-size:0.8rem; color:var(--blue-muted-ink);">Metering records only models, token counts, and timestamps.</div>
+              </div>
+              <span class="pill-badge">Stage 1: Free SDK</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 2: Why partner apps integrate (Non-blue #e7ecff -> Inset Box Shadow) -->
+    <section id="why-integrate" class="section">
+      <div class="container">
+        <div class="light-panel">
+          <div class="section-header">
+            <h2 class="section-title">Why partner apps integrate</h2>
+            <p class="section-subtitle">
+              We are the financing layer—not a competing wrapper. Keep complete control over your models, pricing, and user experience.
+            </p>
+          </div>
+
+          <div class="grid-3">
+            <article class="inner-card">
+              <span class="pill-badge pill-badge-soft">01 · Distribution</span>
+              <h3 style="margin:12px 0 8px; color:var(--blue-primary); font-size:1.12rem;">New paying users</h3>
+              <p style="margin:0; font-size:0.92rem; color:var(--blue-muted-ink);">
+                Customers arrive through AiCred with credit already loaded, so your app does not have to acquire them or build billing and subscriptions.
+              </p>
+            </article>
+
+            <article class="inner-card is-highlighted">
+              <span class="pill-badge">02 · Pricing Control</span>
+              <h3 style="margin:12px 0 8px; color:var(--blue-primary); font-size:1.12rem;">Your own rates, your profit</h3>
+              <p style="margin:0; font-size:0.92rem; color:var(--blue-muted-ink);">
+                Set your rate per model and task with your profit already built in. AiCred adds its margin on top and never squeezes your rate.
+              </p>
+            </article>
+
+            <article class="inner-card">
+              <span class="pill-badge pill-badge-soft">03 · Settlement</span>
+              <h3 style="margin:12px 0 8px; color:var(--blue-primary); font-size:1.12rem;">Paid for real usage</h3>
+              <p style="margin:0; font-size:0.92rem; color:var(--blue-muted-ink);">
+                AiCred pays partners for the credits users actually spend inside your app. Failed or empty requests are not charged.
+              </p>
+            </article>
+          </div>
+
+          <div class="grid-2 mt-md">
+            <article class="inner-card">
+              <span class="pill-badge pill-badge-soft">04 · Architecture</span>
+              <h3 style="margin:12px 0 8px; color:var(--blue-primary); font-size:1.12rem;">Light SDK integration</h3>
+              <p style="margin:0; font-size:0.92rem; color:var(--blue-muted-ink);">
+                The SDK adds a lightweight gateway that checks the user's wallet before a request goes through, and your app shares usage details so credits can be deducted.
+              </p>
+            </article>
+
+            <article class="inner-card">
+              <span class="pill-badge pill-badge-soft">05 · Guardrails</span>
+              <h3 style="margin:12px 0 8px; color:var(--blue-primary); font-size:1.12rem;">Your own per-plan limits</h3>
+              <p style="margin:0; font-size:0.92rem; color:var(--blue-muted-ink);">
+                Providers define quotas and model access per AiCred plan—such as images or files per day—and AiCred enforces them automatically.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: How integration works (60% Blue background + 3 Non-blue #e7ecff Inset Cards) -->
+    <section class="section blue-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Three steps to go live</h2>
+          <p class="section-subtitle">
+            Designed first for indie AI coding and builder tools where users hit credit and subscription walls fastest.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="step-card">
+            <span class="step-number">01</span>
+            <h3>Add "Login with AiCred"</h3>
+            <p>
+              Drop in the free SDK to add "Login with AiCred" alongside your existing auth. Zero upfront fees or licensing costs.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-number is-accent">02</span>
+            <h3>Define rates &amp; quotas</h3>
+            <p>
+              Publish your model rates (including your profit) and configure daily quotas or allowed models per Entry, Standard, and Max tier.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-number">03</span>
+            <h3>Serve &amp; get settled</h3>
+            <p>
+              Your servers handle inference with your own keys. Send token counts and timestamps after completion and receive payouts for verified usage.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Transparent Credit Formula & Partner Margin Simulator (Non-blue #e7ecff -> Inset Box Shadow) -->
+    <section class="section">
+      <div class="container">
+        <div class="light-panel">
+          <div class="section-header">
+            <h2 class="section-title">Your rate stays untouched</h2>
+            <p class="section-subtitle">
+              Every partner sets its own rate per model and task. AiCred applies its margin on top rather than taking a cut out of yours.
+            </p>
+          </div>
+
+          <div class="formula-banner">
+            credits = (tokens × provider rate × margin) / credit value
+          </div>
+
+          <div class="sim-grid mt-md">
+            <div class="inner-card">
+              <h3 style="margin:0 0 16px; color:var(--blue-primary); font-size:1.08rem;">Partner Payout Preview</h3>
+              <div class="slider-field">
+                <label class="slider-label" for="sim-volume">
+                  Monthly partner billable value (₹)
+                  <span id="sim-volume-val">₹50,000</span>
+                </label>
+                <input id="sim-volume" type="range" min="10000" max="500000" step="5000" value="50000" />
+              </div>
+              <div class="slider-field">
+                <label class="slider-label" for="sim-margin">
+                  Your embedded profit inside your rate
+                  <span id="sim-margin-val">25%</span>
+                </label>
+                <input id="sim-margin" type="range" min="10" max="60" step="5" value="25" />
+              </div>
+              <p class="fine-print mb-0">
+                Illustrative calculator. Planning figures use public retail list prices; any wholesale partner discount increases AiCred's margin without reducing partner payouts.
+              </p>
+            </div>
+
+            <div class="inner-card" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+              <div>
+                <span class="pill-badge">Partner Settlement</span>
+                <div class="stat-value mt-sm" id="sim-payout">₹50,000</div>
+                <div class="stat-label">Paid directly to your app for actual user spend (100% of your listed rate)</div>
+              </div>
+              <div style="border-top:1px dashed rgba(0,74,173,0.18); padding-top:14px; display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                <div>
+                  <strong style="color:var(--blue-primary); font-size:1.2rem;" id="sim-profit">₹12,500</strong>
+                  <div class="stat-label">Your retained profit inside rate</div>
+                </div>
+                <div>
+                  <strong style="color:var(--blue-primary); font-size:1.2rem;">₹0</strong>
+                  <div class="stat-label">Billing &amp; SDK integration cost</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Partner Onboarding CTA (60% Primary Blue) -->
+    <section id="partner-apply" class="cta-section blue-section">
+      <div class="container cta-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Stage 1 Launch Partners
+          </div>
+          <h2 class="section-title">Get in touch</h2>
+          <p class="section-subtitle">
+            We are currently completing validation and preparing the SDK and first pilot—starting with indie AI coding and builder tools. Leave your details and the founders will write to you.
+          </p>
+          <div class="hero-meta mt-md">
+            <span class="hero-meta-item">Founders: Meer Azmaan Ali &amp; Hannan Ahmed Qureshi</span>
+            <span class="hero-meta-item">Indore, Madhya Pradesh, India – 452016</span>
+          </div>
+        </div>
+
+        <div class="cta-form-card">
+          <form class="form-stack" data-contact-form="provider">
+            <div class="form-row-2">
+              <div>
+                <label class="field-label" for="prov-name">App or company name</label>
+                <input class="inset-input" id="prov-name" name="company" type="text" placeholder="e.g. DevForge AI" required />
+              </div>
+              <div>
+                <label class="field-label" for="prov-email">Work email</label>
+                <input class="inset-input" id="prov-email" name="email" type="email" placeholder="founder@yourapp.ai" required />
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="prov-category">App category &amp; models used</label>
+              <input class="inset-input" id="prov-category" name="category" type="text" placeholder="e.g. AI coding IDE, image generator, agent builder" />
+            </div>
+            <button class="btn btn-accent" type="submit">Request Stage 1 SDK access</button>
+            <div class="form-feedback" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>AiCred by SesByte</strong> · Fintech, AI · Indore, Madhya Pradesh, India – 452016
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Customer</a>
+        <a href="provider.html">Provider</a>
+        <a href="investor.html">Investor</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

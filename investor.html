@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AiCred for Investors — The universal credit layer for AI apps</title>
+  <meta name="description" content="AiCred by SesByte: Fintech × AI financing layer with 30%+ floor margins at retail rates, neutral across providers, SDK-first distribution." />
+  <link rel="icon" type="image/png" href="LOGO-BLUE.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="investor">
+  <!-- Top Navigation (Non-blue surface with inset box shadow) -->
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Primary navigation">
+      <a class="brand-link" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M32 3 C36 3, 40 16, 46 22 C52 28, 61 28, 61 32 C61 36, 52 36, 46 42 C40 48, 36 61, 32 61 C28 61, 24 48, 18 42 C12 36, 3 36, 3 32 C3 28, 12 28, 18 22 C24 16, 28 3, 32 3 Z" fill="#004aad" />
+          <g fill="#e7ecff">
+            <rect x="29.5" y="16" width="5" height="5" rx="1" />
+            <rect x="24.5" y="20" width="15" height="4.5" rx="1" />
+            <rect x="21" y="24" width="6" height="5" rx="1" />
+            <rect x="24.5" y="29" width="15" height="5" rx="1" />
+            <rect x="37" y="34" width="6" height="5" rx="1" />
+            <rect x="24.5" y="39" width="15" height="4.5" rx="1" />
+            <rect x="29.5" y="43" width="5" height="5" rx="1" />
+          </g>
+        </svg>
+        <span>AiCred</span>
+        <span class="brand-sub">by SesByte</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav-links" aria-label="Toggle navigation">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+
+      <div id="primary-nav-links" class="nav-links">
+        <a class="nav-link" href="index.html">Customer</a>
+        <a class="nav-link" href="provider.html">Provider</a>
+        <a class="nav-link is-active" href="investor.html">Investor</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section (60% Primary Blue) -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Investor Thesis · Fintech, AI
+          </div>
+          <h1 class="hero-title">
+            The universal credit<br />
+            layer <span class="accent">for AI apps.</span>
+          </h1>
+          <p class="hero-lead">
+            Others group models under one roof or sell developer API access—adding one more subscription to the user's wallet. AiCred is a neutral financing layer spent inside the AI apps people already use.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-accent" href="#unit-economics">Inspect unit economics</a>
+            <a class="btn btn-outline-light" href="#investor-contact">Connect with founders</a>
+          </div>
+          <div class="hero-meta">
+            <span class="hero-meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12" /></svg>
+              ≥30% floor margin at retail list prices
+            </span>
+            <span class="hero-meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12" /></svg>
+              Zero inference or GPU capex
+            </span>
+          </div>
+        </div>
+
+        <!-- Hero Visual Card (Non-blue -> Inset Box Shadow) -->
+        <aside class="hero-visual" aria-label="AiCred Thesis Snapshot">
+          <div class="visual-header">
+            <span class="visual-title">Investment Snapshot</span>
+            <span class="pill-badge">Pre-Pilot · Validation</span>
+          </div>
+
+          <div class="grid-2" style="gap:12px;">
+            <div class="inner-card" style="padding:16px;">
+              <div class="stat-value">≥30.1%</div>
+              <div class="stat-label">Net profit floor at 100% credit use (post-tax &amp; fees)</div>
+            </div>
+            <div class="inner-card" style="padding:16px;">
+              <div class="stat-value">~65.1%</div>
+              <div class="stat-label">Net profit at 50% credit utilization</div>
+            </div>
+            <div class="inner-card" style="padding:16px;">
+              <div class="stat-value">38–43%</div>
+              <div class="stat-label">Full-use profit on draft Top-ups &amp; Passes</div>
+            </div>
+            <div class="inner-card" style="padding:16px;">
+              <div class="stat-value">Indore</div>
+              <div class="stat-label">MP, India – 452016 · SesByte</div>
+            </div>
+          </div>
+
+          <div class="inner-card mt-md" style="padding:14px 16px;">
+            <strong style="color:var(--blue-primary); font-size:0.9rem;">Progress to date</strong>
+            <p class="fine-print mb-0" style="margin-top:4px;">
+              Problem definition, validation, and feasibility studies are complete or under way. We have not yet built the SDK or launched a pilot.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 2: Unit Economics & Pricing Discipline (Non-blue #e7ecff -> Inset Box Shadow) -->
+    <section id="unit-economics" class="section">
+      <div class="container">
+        <div class="light-panel">
+          <div class="capacity-header">
+            <div class="section-header" style="margin-bottom:0;">
+              <h2 class="section-title">Unit economics &amp; margin floor</h2>
+              <p class="section-subtitle">
+                Profit is per user per month on net revenue after taxes and payment fees, modeled on public retail list prices—any wholesale partner rate adds pure upside.
+              </p>
+            </div>
+
+            <div class="segmented-control" role="group" aria-label="Utilization scenario toggle">
+              <button class="seg-btn is-active" type="button" data-econ-mode="100">100% Use (Floor)</button>
+              <button class="seg-btn" type="button" data-econ-mode="50">50% Use (Upside)</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Plan / Product</th>
+                  <th>Price</th>
+                  <th>Credit Cap</th>
+                  <th>Rollover / Rule</th>
+                  <th id="econ-col-heading">Profit at 100% Use</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Entry Plan</strong></td>
+                  <td>₹499 / mo</td>
+                  <td>400 / day (12,000 / mo)</td>
+                  <td>40% of unused (&gt;25%), valid 3 days</td>
+                  <td data-p100="₹136 (32.9%)" data-p50="₹274 (66.5%)"><strong>₹136 (32.9%)</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Standard Plan</strong></td>
+                  <td>₹2,399 / mo</td>
+                  <td>2,000 / day (60,000 / mo)</td>
+                  <td>50% of unused (&gt;25%), valid 5 days</td>
+                  <td data-p100="₹600 (30.3%)" data-p50="₹1,293 (65.1%)"><strong>₹600 (30.3%)</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Max Plan</strong></td>
+                  <td>₹15,799 / mo</td>
+                  <td>13,200 / day (396,000 / mo)</td>
+                  <td>60% of unused (&gt;25%), valid 9 days</td>
+                  <td data-p100="₹3,935 (30.1%)" data-p50="₹8,505 (65.1%)"><strong>₹3,935 (30.1%)</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Top-ups (Draft)</strong></td>
+                  <td>₹49 / ₹239 / ₹899</td>
+                  <td>1,000 / 5,000 / 20,000</td>
+                  <td>Spent last, never roll over</td>
+                  <td data-p100="43% / 42% / 38%" data-p50="43%–38% floor (paid upfront)"><strong>43% / 42% / 38%</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Passes (Draft)</strong></td>
+                  <td>₹129 (1h) / ₹1,299 (1d)</td>
+                  <td>3,000 / 30,000 fair-use cap</td>
+                  <td>Small model &amp; Hydrogen Flex only</td>
+                  <td data-p100="35% / 36%" data-p50="Higher on unused cap"><strong>35% / 36%</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Team / Studio / Enterprise</strong></td>
+                  <td>₹2,399/seat + ₹4,999 · ₹11,999 · ₹0.04/cr</td>
+                  <td>Pooled monthly &amp; daily limits</td>
+                  <td>No volume discounts pre-wholesale</td>
+                  <td data-p100="~30.3% floor" data-p50="Upside on team under-use"><strong>~30.3% floor</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid-2 mt-md">
+            <div class="inner-card">
+              <h3 style="margin:0 0 8px; color:var(--blue-primary); font-size:1.05rem;">Capped Liability via Rollover Math</h3>
+              <p style="margin:0; font-size:0.9rem; color:var(--blue-muted-ink);">
+                Rollover only moves unused credits between days (when &gt;25% of the day's limit remains) and never creates new credits—so a month's spend can never exceed credits issued. Spend priority: oldest rollover → daily → top-up.
+              </p>
+            </div>
+            <div class="inner-card">
+              <h3 style="margin:0 0 8px; color:var(--blue-primary); font-size:1.05rem;">Zero-Cost Revenue from Extensions</h3>
+              <p style="margin:0; font-size:0.9rem; color:var(--blue-muted-ink);">
+                Validity extensions (₹0.012/credit per-bucket, min ₹29; or Keep-all at ₹49 / ₹149 / ₹999/mo) do not mint credits and protect the 30% margin floor because the underlying credits were already paid for.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Competitive Landscape & Risk (60% Blue background + Non-blue #e7ecff Inset Cards) -->
+    <section class="section blue-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Competitive landscape &amp; edge</h2>
+          <p class="section-subtitle">
+            As of 20 Dec 2026, no existing product gives consumers one daily credit balance usable across independent AI apps.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="step-card">
+            <span class="pill-badge pill-badge-soft" style="align-self:flex-start;">Developer APIs</span>
+            <h3>OpenRouter</h3>
+            <p>
+              Provides one API and pay-as-you-go billing across models. Built for developers and per-token top-ups—not a consumer plan that follows users across apps.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <span class="pill-badge pill-badge-soft" style="align-self:flex-start;">Wrapper Aggregators</span>
+            <h3>AI Fiesta &amp; similar apps</h3>
+            <p>
+              Bundle many models inside a single interface. The user still adds one more subscription, and credits only work inside that specific wrapper app.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <span class="pill-badge pill-badge-soft" style="align-self:flex-start;">Siloed Vendors</span>
+            <h3>ChatGPT, Claude, Gemini</h3>
+            <p>
+              Each provider subscription is locked to its own app and models. Unused capacity in one subscription cannot be spent in another tool.
+            </p>
+          </article>
+        </div>
+
+        <div class="light-panel mt-lg" style="padding:26px 30px;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px;">
+            <div>
+              <span class="pill-badge">Key Risk &amp; Defensibility</span>
+              <h3 style="margin:10px 0 6px; color:var(--blue-primary); font-size:1.18rem;">Neutrality + SDK-first distribution</h3>
+              <p style="margin:0; font-size:0.94rem; color:var(--blue-muted-ink); max-width:740px;">
+                <strong>The risk we watch:</strong> a large provider or aggregator could build something similar. <strong>Our edge:</strong> staying neutral across all AI providers and being first to partner apps through a frictionless SDK.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Go-To-Market, Compliance & Founders (Non-blue #e7ecff -> Inset Box Shadow) -->
+    <section class="section">
+      <div class="container">
+        <div class="light-panel">
+          <div class="section-header">
+            <h2 class="section-title">Getting users from zero &amp; compliance</h2>
+            <p class="section-subtitle">
+              A staged, capital-efficient rollout anchored in indie AI developer tools before scaling to consumer marketing.
+            </p>
+          </div>
+
+          <div class="grid-3">
+            <article class="inner-card">
+              <span class="pill-badge pill-badge-blue">Stage 1</span>
+              <h3 style="margin:12px 0 8px; color:var(--blue-primary); font-size:1.1rem;">First partner apps</h3>
+              <p style="margin:0; font-size:0.91rem; color:var(--blue-muted-ink);">
+                Approach small AI startups, starting with indie AI coding and builder tools where users hit credit and subscription pain most often. Offer the SDK free to integrate.
+              </p>
+            </article>
+
+            <article class="inner-card is-highlighted">
+              <span class="pill-badge">Stage 2</span>
+              <h3 style="margin:12px 0 8px; color:var(--blue-primary); font-size:1.1rem;">First 100 paying users</h3>
+              <p style="margin:0; font-size:0.91rem; color:var(--blue-muted-ink);">
+                "Login with AiCred" appears inside partner apps for organic visibility. Targeted marketing brings our first 100 paying users—usage data we take to larger AI companies and Y Combinator.
+              </p>
+            </article>
+
+            <article class="inner-card">
+              <span class="pill-badge pill-badge-blue">Stage 3</span>
+              <h3 style="margin:12px 0 8px; color:var(--blue-primary); font-size:1.1rem;">Scale</h3>
+              <p style="margin:0; font-size:0.91rem; color:var(--blue-muted-ink);">
+                With validated usage telemetry and larger partner integrations, run high-scale online and multi-city marketing.
+              </p>
+            </article>
+          </div>
+
+          <div class="grid-2 mt-md">
+            <article class="inner-card">
+              <span class="pill-badge pill-badge-soft">Regulatory &amp; Legal</span>
+              <h3 style="margin:12px 0 8px; color:var(--blue-primary); font-size:1.08rem;">India Prepaid Compliance</h3>
+              <p style="margin:0; font-size:0.91rem; color:var(--blue-muted-ink);">
+                Because users prepay for credits in India, we will review prepaid-instrument (PPI) and payment rules with a legal advisor before launch and structure credits as a prepaid service balance accordingly.
+              </p>
+            </article>
+
+            <article class="inner-card">
+              <span class="pill-badge pill-badge-soft">Leadership</span>
+              <h3 style="margin:12px 0 8px; color:var(--blue-primary); font-size:1.08rem;">Founders · SesByte</h3>
+              <ul class="plan-specs" style="margin-top:8px;">
+                <li><span class="spec-label">Meer Azmaan Ali</span><span class="spec-val">Founder</span></li>
+                <li><span class="spec-label">Hannan Ahmed Qureshi</span><span class="spec-val">Co-founder</span></li>
+                <li><span class="spec-label">Headquarters</span><span class="spec-val">Indore, MP, India – 452016</span></li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Investor Inquiry CTA (60% Primary Blue) -->
+    <section id="investor-contact" class="cta-section blue-section">
+      <div class="container cta-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Investor &amp; Advisor Inquiries
+          </div>
+          <h2 class="section-title">Get in touch</h2>
+          <p class="section-subtitle">
+            Interested in backing AiCred by SesByte or advising on our Stage 1 pilot and PPI structure? Leave your contact details and the founders will reach out directly.
+          </p>
+          <div class="hero-meta mt-md">
+            <span class="hero-meta-item">Founders: Meer Azmaan Ali &amp; Hannan Ahmed Qureshi</span>
+            <span class="hero-meta-item">Category: Fintech, AI</span>
+          </div>
+        </div>
+
+        <div class="cta-form-card">
+          <form class="form-stack" data-contact-form="investor">
+            <div class="form-row-2">
+              <div>
+                <label class="field-label" for="inv-name">Your name / firm</label>
+                <input class="inset-input" id="inv-name" name="firm" type="text" placeholder="e.g. Acme Ventures" required />
+              </div>
+              <div>
+                <label class="field-label" for="inv-email">Email address</label>
+                <input class="inset-input" id="inv-email" name="email" type="email" placeholder="partner@fund.com" required />
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="inv-note">Note (optional)</label>
+              <input class="inset-input" id="inv-note" name="note" type="text" placeholder="Pre-seed check, YC intro, fintech compliance advice..." />
+            </div>
+            <button class="btn btn-accent" type="submit">Request founder briefing</button>
+            <div class="form-feedback" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>AiCred by SesByte</strong> · Fintech, AI · Indore, Madhya Pradesh, India – 452016
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Customer</a>
+        <a href="provider.html">Provider</a>
+        <a href="investor.html">Investor</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
