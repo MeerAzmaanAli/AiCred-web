@@ -91,7 +91,7 @@
             <div class="segmented-control" role="tablist" aria-label="SDK preview step">
               <button class="seg-btn is-active" type="button" data-sdk-tab="sdk-check">Wallet Check</button>
               <button class="seg-btn" type="button" data-sdk-tab="sdk-meter">Usage Meter</button>
-              <button class="seg-btn" type="button" data-sdk-tab="sdk-quotas">Plan Limits</button>
+              <button class="seg-btn" type="button" data-sdk-tab="sdk-quotas">Full Access</button>
             </div>
           </div>
 
@@ -119,11 +119,11 @@
           </div>
 
           <div id="sdk-quotas" class="sdk-panel" hidden>
-            <pre class="code-block"><code><span class="tok-cmt">// 3. Enforce your per-plan rules automatically</span>
+            <pre class="code-block"><code><span class="tok-cmt">// 3. Everything unlocked; chat apps charge after free tier</span>
 {
-  <span class="tok-str">"entry"</span>:    { <span class="tok-key">"imagesPerDay"</span>: 5,  <span class="tok-key">"models"</span>: [<span class="tok-str">"fast"</span>] },
-  <span class="tok-str">"standard"</span>: { <span class="tok-key">"imagesPerDay"</span>: 25, <span class="tok-key">"models"</span>: [<span class="tok-str">"fast"</span>, <span class="tok-str">"pro"</span>] },
-  <span class="tok-str">"max"</span>:      { <span class="tok-key">"imagesPerDay"</span>: 150,<span class="tok-key">"models"</span>: [<span class="tok-str">"*"</span>] }
+  <span class="tok-key">"unlockedModels"</span>: [<span class="tok-str">"*"</span>], <span class="tok-cmt">// Any model, any number of images</span>
+  <span class="tok-key">"providerQuota"</span>:  <span class="tok-str">null</span>,  <span class="tok-cmt">// No AiCred cap on provider tools</span>
+  <span class="tok-key">"chatFreeTier"</span>:   <span class="tok-str">"charge_wallet_once_exhausted"</span>
 }</code></pre>
           </div>
 
@@ -187,10 +187,10 @@
             </article>
 
             <article class="inner-card">
-              <span class="pill-badge pill-badge-soft">05 · Guardrails</span>
-              <h3 style="margin:12px 0 8px; color:var(--blue-primary); font-size:1.12rem;">Your own per-plan limits</h3>
+              <span class="pill-badge pill-badge-soft">05 · Unlocked Access</span>
+              <h3 style="margin:12px 0 8px; color:var(--blue-primary); font-size:1.12rem;">Everything unlocked, paid by wallet</h3>
               <p style="margin:0; font-size:0.92rem; color:var(--blue-muted-ink);">
-                Providers define quotas and model access per AiCred plan—such as images or files per day—and AiCred enforces them automatically.
+                There are no provider quotas—AiCred users unlock every model, image count, and feature you offer and pay from their credit wallet. For AI chat apps (like ChatGPT or Gemini), users run free until your built-in free-tier quota ends, then automatically switch to AiCred credits.
               </p>
             </article>
           </div>
@@ -219,9 +219,9 @@
 
           <article class="step-card">
             <span class="step-number is-accent">02</span>
-            <h3>Define rates &amp; quotas</h3>
+            <h3>Set your model rates</h3>
             <p>
-              Publish your model rates (including your profit) and configure daily quotas or allowed models per Entry, Standard, and Max tier.
+              Publish your rate per model and task (with your profit included). Every model and image capability stays unlocked—users spend directly from their AiCred wallet (or after a chat app's free-tier quota is exhausted).
             </p>
           </article>
 
