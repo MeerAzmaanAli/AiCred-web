@@ -1,0 +1,374 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "meta": {
+    "name": "AiCred Design System Tokens",
+    "brand": "AiCred by SesByte",
+    "version": "1.0.0",
+    "rules": {
+      "colorBalance": "60-30-10 (60% #004aad primary blue, 30% #e7ecff ice-lavender surfaces, 10% #ff9f1c warm amber accents)",
+      "nonBlueSurfaces": "Every non-blue section, panel, card, and input uses inset box shadows.",
+      "corners": "Consistent Apple iOS squircle continuous curvature (corner-shape: squircle) across every box, with circular border-radius fallback.",
+      "alignment": "Header (.nav-shell), .light-panel, and all section containers share identical horizontal edges on desktop and mobile."
+    }
+  },
+  "colors": {
+    "palette60PrimaryBlue": {
+      "primary": "#004aad",
+      "rich": "#003a8c",
+      "dark": "#002359",
+      "inkOnLight": "#0a2463",
+      "mutedInkOnLight": "#3c5385"
+    },
+    "palette30IceLavender": {
+      "surface": "#e7ecff",
+      "card": "#f7f9ff",
+      "pure": "#ffffff",
+      "border": "rgba(0, 74, 173, 0.14)",
+      "highlightWhite75": "rgba(255, 255, 255, 0.75)"
+    },
+    "palette10Accent": {
+      "amber": "#ff9f1c",
+      "amberHover": "#f08e05",
+      "amberInk": "#1b1100",
+      "amberSoft": "rgba(255, 159, 28, 0.16)"
+    },
+    "textOnBlue": {
+      "primary": "#ffffff",
+      "muted": "#d6e2ff"
+    },
+    "codeSyntax": {
+      "background": "#002359",
+      "text": "#e7ecff",
+      "keyword": "#ff9f1c",
+      "string": "#9ae6b4",
+      "comment": "#8ea9d9"
+    }
+  },
+  "typography": {
+    "fontFamilies": {
+      "sans": "\"Plus Jakarta Sans\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "mono": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+      "googleFontsImport": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    },
+    "scale": {
+      "heroTitle": {
+        "fontSize": "clamp(2.45rem, 4.8vw, 3.8rem)",
+        "minPx": 39.2,
+        "maxPx": 60.8,
+        "fontWeight": 800,
+        "lineHeight": 1.06,
+        "letterSpacing": "-0.035em"
+      },
+      "sectionTitle": {
+        "fontSize": "clamp(1.75rem, 3.2vw, 2.35rem)",
+        "minPx": 28,
+        "maxPx": 37.6,
+        "fontWeight": 800,
+        "lineHeight": 1.15,
+        "letterSpacing": "-0.025em"
+      },
+      "walletNumber": {
+        "fontSize": "2.1rem",
+        "px": 33.6,
+        "fontWeight": 800,
+        "lineHeight": 1.1,
+        "letterSpacing": "-0.03em"
+      },
+      "planPrice": {
+        "fontSize": "2rem",
+        "px": 32,
+        "fontWeight": 800,
+        "lineHeight": 1.1,
+        "letterSpacing": "-0.03em"
+      },
+      "statValue": {
+        "fontSize": "1.75rem",
+        "px": 28,
+        "fontWeight": 800,
+        "lineHeight": 1.15,
+        "letterSpacing": "-0.025em"
+      },
+      "planName": {
+        "fontSize": "1.28rem",
+        "px": 20.48,
+        "fontWeight": 800
+      },
+      "brandLogo": {
+        "fontSize": "1.25rem",
+        "px": 20,
+        "fontWeight": 800,
+        "letterSpacing": "-0.03em"
+      },
+      "cardTitle": {
+        "fontSize": "1.15rem",
+        "px": 18.4,
+        "fontWeight": 800,
+        "letterSpacing": "-0.015em"
+      },
+      "heroLead": {
+        "fontSize": "1.08rem",
+        "px": 17.28,
+        "fontWeight": 400,
+        "lineHeight": 1.62
+      },
+      "sectionSubtitle": {
+        "fontSize": "1.02rem",
+        "px": 16.32,
+        "fontWeight": 400,
+        "lineHeight": 1.55
+      },
+      "body": {
+        "fontSize": "1rem",
+        "px": 16,
+        "fontWeight": 500,
+        "lineHeight": 1.55
+      },
+      "capacityModel": {
+        "fontSize": "0.98rem",
+        "px": 15.68,
+        "fontWeight": 800
+      },
+      "button": {
+        "fontSize": "0.96rem",
+        "px": 15.36,
+        "fontWeight": 700
+      },
+      "navLink": {
+        "fontSize": "0.94rem",
+        "px": 15.04,
+        "fontWeight": 600
+      },
+      "cardBody": {
+        "fontSize": "0.93rem",
+        "px": 14.88,
+        "fontWeight": 400,
+        "lineHeight": 1.55
+      },
+      "planSpec": {
+        "fontSize": "0.92rem",
+        "px": 14.72,
+        "labelWeight": 500,
+        "valueWeight": 700
+      },
+      "tableCell": {
+        "fontSize": "0.91rem",
+        "px": 14.56
+      },
+      "visualTitle": {
+        "fontSize": "0.88rem",
+        "px": 14.08,
+        "fontWeight": 700,
+        "letterSpacing": "0.05em",
+        "textTransform": "uppercase"
+      },
+      "segmentedButton": {
+        "fontSize": "0.88rem",
+        "px": 14.08,
+        "fontWeight": 700
+      },
+      "footer": {
+        "fontSize": "0.86rem",
+        "px": 13.76
+      },
+      "heroMeta": {
+        "fontSize": "0.85rem",
+        "px": 13.6
+      },
+      "finePrint": {
+        "fontSize": "0.84rem",
+        "px": 13.44,
+        "lineHeight": 1.5
+      },
+      "codeBlock": {
+        "fontSize": "0.82rem",
+        "px": 13.12,
+        "lineHeight": 1.6,
+        "fontFamily": "mono"
+      },
+      "fieldLabel": {
+        "fontSize": "0.82rem",
+        "px": 13.12,
+        "fontWeight": 700
+      },
+      "statLabel": {
+        "fontSize": "0.82rem",
+        "px": 13.12,
+        "fontWeight": 600
+      },
+      "eyebrow": {
+        "fontSize": "0.78rem",
+        "px": 12.48,
+        "fontWeight": 700,
+        "letterSpacing": "0.07em",
+        "textTransform": "uppercase"
+      },
+      "tableHeader": {
+        "fontSize": "0.78rem",
+        "px": 12.48,
+        "fontWeight": 800,
+        "letterSpacing": "0.05em",
+        "textTransform": "uppercase"
+      },
+      "pillBadge": {
+        "fontSize": "0.76rem",
+        "px": 12.16,
+        "fontWeight": 700
+      },
+      "brandSub": {
+        "fontSize": "0.72rem",
+        "px": 11.52,
+        "fontWeight": 600,
+        "letterSpacing": "0.01em"
+      }
+    }
+  },
+  "layout": {
+    "widths": {
+      "containerMax": "1060px",
+      "pageGutterDesktop": "24px",
+      "pageGutterMobile": "16px",
+      "containerOuterMaxWidth": "calc(1060px + (pageGutter * 2))",
+      "navShellMaxWidth": "1060px",
+      "sectionHeaderMaxWidth": "680px",
+      "heroLeadMaxWidth": "510px",
+      "dataTableMinWidth": "560px"
+    },
+    "breakpoints": {
+      "tablet": "920px",
+      "mobile": "680px"
+    },
+    "spacing": {
+      "sectionPaddingY": "36px",
+      "heroPaddingDesktop": "58px 0 54px",
+      "heroPaddingMobile": "36px 0 38px",
+      "ctaSectionPadding": "54px 0 38px",
+      "footerPadding": "28px 0 42px",
+      "navShellPaddingDesktop": "13px 26px",
+      "navShellPaddingMobile": "12px 18px",
+      "lightPanelPaddingDesktop": "44px 40px",
+      "lightPanelPaddingMobile": "28px 20px",
+      "heroVisualPadding": "26px",
+      "ctaFormCardPadding": "28px",
+      "innerCardPadding": "24px",
+      "stepCardPadding": "26px 22px",
+      "capacityRowPadding": "16px 20px",
+      "gridGap": "20px",
+      "grid4Gap": "16px",
+      "heroGridGap": "44px",
+      "ctaGridGap": "36px"
+    }
+  },
+  "borderRadius": {
+    "cornerShape": "squircle",
+    "superellipseExponent": 2,
+    "circularFallback": {
+      "box": "20px",
+      "control": "12px",
+      "chip": "8px",
+      "pill": "999px",
+      "circle": "50%"
+    },
+    "squircleSupported": {
+      "box": "30px",
+      "control": "16px",
+      "chip": "11px",
+      "pill": "999px",
+      "circle": "50%"
+    },
+    "variants": {
+      "navShell": "0 0 var(--radius-box) var(--radius-box)"
+    },
+    "componentMapping": {
+      "box": [
+        "nav-shell (bottom corners)",
+        "hero-visual",
+        "light-panel",
+        "inner-card",
+        "step-card",
+        "capacity-row",
+        "table-wrap",
+        "wallet-balance-box",
+        "code-block",
+        "formula-banner",
+        "cta-form-card"
+      ],
+      "control": [
+        "nav-toggle",
+        "btn",
+        "step-number",
+        "segmented-control",
+        "app-row",
+        "inset-input",
+        "form-feedback"
+      ],
+      "chip": [
+        "seg-btn",
+        "order-chip"
+      ],
+      "pill": [
+        "nav-link",
+        "eyebrow",
+        "pill-badge",
+        "capacity-bar-track",
+        "capacity-bar-fill"
+      ],
+      "circle": [
+        "nav-link.is-active::before",
+        "eyebrow-dot"
+      ]
+    }
+  },
+  "shadows": {
+    "insetPanel": {
+      "css": "inset 0 8px 22px rgba(0, 74, 173, 0.18), inset 0 -6px 16px rgba(255, 255, 255, 0.88), 0 22px 48px rgba(0, 18, 56, 0.28)",
+      "layers": [
+        { "inset": true, "x": 0, "y": 8, "blur": 22, "color": "rgba(0, 74, 173, 0.18)" },
+        { "inset": true, "x": 0, "y": -6, "blur": 16, "color": "rgba(255, 255, 255, 0.88)" },
+        { "inset": false, "x": 0, "y": 22, "blur": 48, "color": "rgba(0, 18, 56, 0.28)" }
+      ]
+    },
+    "insetCard": {
+      "css": "inset 0 4px 12px rgba(0, 74, 173, 0.13), inset 0 -3px 10px rgba(255, 255, 255, 0.96), 0 2px 8px rgba(0, 42, 110, 0.08)",
+      "layers": [
+        { "inset": true, "x": 0, "y": 4, "blur": 12, "color": "rgba(0, 74, 173, 0.13)" },
+        { "inset": true, "x": 0, "y": -3, "blur": 10, "color": "rgba(255, 255, 255, 0.96)" },
+        { "inset": false, "x": 0, "y": 2, "blur": 8, "color": "rgba(0, 42, 110, 0.08)" }
+      ]
+    },
+    "insetCardHover": {
+      "css": "inset 0 5px 15px rgba(0, 74, 173, 0.19), inset 0 -3px 10px rgba(255, 255, 255, 0.98), 0 6px 16px rgba(0, 42, 110, 0.12)",
+      "layers": [
+        { "inset": true, "x": 0, "y": 5, "blur": 15, "color": "rgba(0, 74, 173, 0.19)" },
+        { "inset": true, "x": 0, "y": -3, "blur": 10, "color": "rgba(255, 255, 255, 0.98)" },
+        { "inset": false, "x": 0, "y": 6, "blur": 16, "color": "rgba(0, 42, 110, 0.12)" }
+      ]
+    },
+    "insetNav": {
+      "css": "inset 0 -5px 12px rgba(0, 74, 173, 0.15), inset 0 2px 8px rgba(255, 255, 255, 0.95), 0 12px 30px rgba(0, 20, 62, 0.28)",
+      "layers": [
+        { "inset": true, "x": 0, "y": -5, "blur": 12, "color": "rgba(0, 74, 173, 0.15)" },
+        { "inset": true, "x": 0, "y": 2, "blur": 8, "color": "rgba(255, 255, 255, 0.95)" },
+        { "inset": false, "x": 0, "y": 12, "blur": 30, "color": "rgba(0, 20, 62, 0.28)" }
+      ]
+    },
+    "insetInput": {
+      "css": "inset 0 3px 8px rgba(0, 74, 173, 0.16), inset 0 -2px 6px rgba(255, 255, 255, 0.9)",
+      "layers": [
+        { "inset": true, "x": 0, "y": 3, "blur": 8, "color": "rgba(0, 74, 173, 0.16)" },
+        { "inset": true, "x": 0, "y": -2, "blur": 6, "color": "rgba(255, 255, 255, 0.9)" }
+      ]
+    },
+    "codeBlockInset": {
+      "css": "inset 0 4px 12px rgba(0, 0, 0, 0.35)"
+    },
+    "ctaAccent": {
+      "css": "0 8px 20px rgba(0, 18, 56, 0.28)"
+    },
+    "ctaBlue": {
+      "css": "0 8px 18px rgba(0, 74, 173, 0.24)"
+    },
+    "activeNavLink": {
+      "css": "inset 0 2px 5px rgba(0, 18, 56, 0.28), 0 3px 10px rgba(0, 74, 173, 0.25)"
+    }
+  }
+}

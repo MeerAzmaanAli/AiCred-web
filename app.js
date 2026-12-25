@@ -113,6 +113,12 @@
       hstd: { label: "28 pages (1 site)", pct: 30 },
       sonnet: { label: "21 pages (1 site)", pct: 24 }
     },
+    pro: {
+      small: { label: "1,060 pages (53 sites)", pct: 100 },
+      flex: { label: "144 pages (7 sites)", pct: 52 },
+      hstd: { label: "72 pages (3 sites)", pct: 34 },
+      sonnet: { label: "54 pages (2 sites)", pct: 27 }
+    },
     max: {
       small: { label: "2,800 pages (140 sites)", pct: 100 },
       flex: { label: "381 pages (19 sites)", pct: 56 },

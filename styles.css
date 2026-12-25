@@ -56,14 +56,45 @@
     inset 0 3px 8px rgba(0, 74, 173, 0.16),
     inset 0 -2px 6px rgba(255, 255, 255, 0.9);
 
-  /* Radii & Spacing */
-  --radius-xl: 28px;
-  --radius-lg: 20px;
-  --radius-md: 14px;
-  --radius-sm: 10px;
+  /* Radii & Spacing (iOS Squircle continuous curvature where supported) */
+  --radius-box: 20px;
+  --radius-control: 12px;
+  --radius-chip: 8px;
   --container-max: 1060px;
+  --page-gutter: 24px;
   --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@supports (corner-shape: squircle) {
+  :root {
+    --radius-box: 30px;
+    --radius-control: 16px;
+    --radius-chip: 11px;
+  }
+}
+
+.nav-shell,
+.nav-toggle,
+.btn,
+.hero-visual,
+.light-panel,
+.inner-card,
+.step-card,
+.step-number,
+.segmented-control,
+.seg-btn,
+.capacity-row,
+.table-wrap,
+.wallet-balance-box,
+.order-chip,
+.app-row,
+.code-block,
+.formula-banner,
+.cta-form-card,
+.inset-input,
+.form-feedback {
+  corner-shape: squircle;
 }
 
 *,
@@ -120,9 +151,9 @@ textarea {
 /* Container */
 .container {
   width: 100%;
-  max-width: var(--container-max);
+  max-width: calc(var(--container-max) + (var(--page-gutter) * 2));
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 var(--page-gutter);
 }
 
 /* ==========================================================================
@@ -132,15 +163,16 @@ textarea {
   position: sticky;
   top: 0;
   z-index: 50;
-  padding: 0 16px;
+  padding: 0 var(--page-gutter);
 }
 
 .nav-shell {
+  width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
   background-color: var(--ice-surface);
   color: var(--blue-ink);
-  border-radius: 0 0 22px 22px;
+  border-radius: 0 0 var(--radius-box) var(--radius-box);
   padding: 13px 26px;
   display: flex;
   align-items: center;
@@ -219,7 +251,7 @@ textarea {
   background: var(--ice-card);
   border: 1px solid var(--ice-border);
   color: var(--blue-primary);
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   padding: 7px 11px;
   cursor: pointer;
   box-shadow: var(--shadow-inset-card);
@@ -305,7 +337,7 @@ textarea {
   justify-content: center;
   gap: 8px;
   padding: 13px 22px;
-  border-radius: 13px;
+  border-radius: var(--radius-control);
   font-weight: 700;
   font-size: 0.96rem;
   border: none;
@@ -384,7 +416,7 @@ textarea {
 .hero-visual {
   background-color: var(--ice-surface);
   color: var(--blue-ink);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-box);
   padding: 26px;
   box-shadow: var(--shadow-inset-panel);
   border: 1px solid rgba(255, 255, 255, 0.72);
@@ -439,7 +471,7 @@ textarea {
 .light-panel {
   background-color: var(--ice-surface);
   color: var(--blue-ink);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-box);
   padding: 44px 40px;
   box-shadow: var(--shadow-inset-panel);
   border: 1px solid rgba(255, 255, 255, 0.75);
@@ -490,7 +522,7 @@ textarea {
 .inner-card {
   background-color: var(--ice-card);
   color: var(--blue-ink);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-box);
   padding: 24px;
   box-shadow: var(--shadow-inset-card);
   border: 1px solid rgba(255, 255, 255, 0.9);
@@ -530,7 +562,7 @@ textarea {
 .step-card {
   background-color: var(--ice-surface);
   color: var(--blue-ink);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-box);
   padding: 26px 22px;
   box-shadow: var(--shadow-inset-panel);
   border: 1px solid rgba(255, 255, 255, 0.72);
@@ -542,7 +574,7 @@ textarea {
 .step-number {
   width: 36px;
   height: 36px;
-  border-radius: 11px;
+  border-radius: var(--radius-control);
   background-color: var(--blue-primary);
   color: var(--ice-surface);
   font-weight: 800;
@@ -668,7 +700,7 @@ textarea {
   flex-wrap: wrap;
   gap: 6px;
   padding: 6px;
-  border-radius: 14px;
+  border-radius: var(--radius-control);
   background-color: var(--ice-card);
   box-shadow: var(--shadow-inset-input);
   border: 1px solid rgba(255, 255, 255, 0.85);
@@ -681,7 +713,7 @@ textarea {
   font-weight: 700;
   font-size: 0.88rem;
   padding: 8px 16px;
-  border-radius: 10px;
+  border-radius: var(--radius-chip);
   cursor: pointer;
   transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
 }
@@ -716,7 +748,7 @@ textarea {
 
 .capacity-row {
   background-color: var(--ice-card);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-box);
   padding: 16px 20px;
   box-shadow: var(--shadow-inset-card);
   border: 1px solid rgba(255, 255, 255, 0.92);
@@ -771,7 +803,7 @@ textarea {
    ========================================================================== */
 .table-wrap {
   background-color: var(--ice-card);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-box);
   padding: 6px;
   box-shadow: var(--shadow-inset-card);
   border: 1px solid rgba(255, 255, 255, 0.9);
@@ -813,7 +845,7 @@ textarea {
    ========================================================================== */
 .wallet-balance-box {
   background-color: var(--ice-card);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-box);
   padding: 18px;
   box-shadow: var(--shadow-inset-card);
   margin-bottom: 14px;
@@ -838,7 +870,7 @@ textarea {
   font-size: 0.76rem;
   font-weight: 700;
   padding: 5px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-chip);
   background-color: var(--ice-surface);
   color: var(--blue-primary);
   box-shadow: var(--shadow-inset-input);
@@ -856,7 +888,7 @@ textarea {
   justify-content: space-between;
   gap: 12px;
   padding: 12px 14px;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   background-color: var(--ice-card);
   box-shadow: var(--shadow-inset-card);
 }
@@ -882,7 +914,7 @@ textarea {
   line-height: 1.6;
   background-color: var(--blue-dark);
   color: var(--ice-surface);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-box);
   padding: 16px 18px;
   margin: 0;
   max-width: 100%;
@@ -904,7 +936,7 @@ textarea {
 
 .formula-banner {
   background-color: var(--ice-card);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-box);
   padding: 18px 22px;
   box-shadow: var(--shadow-inset-card);
   font-family: var(--font-mono);
@@ -970,7 +1002,7 @@ input[type="range"] {
 .cta-form-card {
   background-color: var(--ice-surface);
   color: var(--blue-ink);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-box);
   padding: 28px;
   box-shadow: var(--shadow-inset-panel);
   border: 1px solid rgba(255, 255, 255, 0.72);
@@ -999,7 +1031,7 @@ input[type="range"] {
 .inset-input {
   width: 100%;
   padding: 12px 14px;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   border: 1px solid rgba(0, 74, 173, 0.14);
   background-color: var(--ice-card);
   color: var(--blue-ink);
@@ -1018,7 +1050,7 @@ input[type="range"] {
 .form-feedback {
   display: none;
   padding: 12px 14px;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   background-color: var(--ice-card);
   border-left: 4px solid var(--accent);
   box-shadow: var(--shadow-inset-card);
@@ -1118,6 +1150,10 @@ input[type="range"] {
 }
 
 @media (max-width: 680px) {
+  :root {
+    --page-gutter: 16px;
+  }
+
   .brand-sub {
     display: none;
   }
@@ -1154,7 +1190,7 @@ input[type="range"] {
 
   .light-panel {
     padding: 28px 20px;
-    border-radius: 22px;
+    border-radius: var(--radius-box);
   }
 
   .hero {

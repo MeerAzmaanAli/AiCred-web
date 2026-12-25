@@ -194,6 +194,26 @@
               <a class="btn btn-accent" href="#get-in-touch" data-plan-select="Standard (₹2,399/mo)">Join waitlist for Standard</a>
             </article>
 
+            <!-- Pro -->
+            <article class="inner-card plan-card">
+              <div>
+                <div class="plan-top">
+                  <div>
+                    <h3 class="plan-name">Pro</h3>
+                    <p class="plan-price">₹5,999 <span>/ month</span></p>
+                  </div>
+                  <span class="pill-badge pill-badge-blue">Pro</span>
+                </div>
+                <ul class="plan-specs mt-md">
+                  <li><span class="spec-label">Daily credit limit</span><span class="spec-val">5,000 credits / day</span></li>
+                  <li><span class="spec-label">Monthly total</span><span class="spec-val">150,000 credits</span></li>
+                  <li><span class="spec-label">Rollover rule</span><span class="spec-val">50% unused · valid 7 days</span></li>
+                  <li><span class="spec-label">Best for</span><span class="spec-val">Full-time builders &amp; power users</span></li>
+                </ul>
+              </div>
+              <a class="btn btn-blue" href="#get-in-touch" data-plan-select="Pro (₹5,999/mo)">Join waitlist for Pro</a>
+            </article>
+
             <!-- Max -->
             <article class="inner-card plan-card">
               <div>
@@ -212,26 +232,6 @@
                 </ul>
               </div>
               <a class="btn btn-blue" href="#get-in-touch" data-plan-select="Max (₹15,799/mo)">Join waitlist for Max</a>
-            </article>
-
-            <!-- 4th Card: Flexible Add-ons & Teams -->
-            <article class="inner-card plan-card">
-              <div>
-                <div class="plan-top">
-                  <div>
-                    <h3 class="plan-name">Top-ups, Passes &amp; Teams</h3>
-                    <p class="plan-price">From ₹49 <span>/ add-on</span></p>
-                  </div>
-                  <span class="pill-badge pill-badge-soft">Flexible</span>
-                </div>
-                <ul class="plan-specs mt-md">
-                  <li><span class="spec-label">Top-ups</span><span class="spec-val">₹49 (1k) · ₹239 (5k) · ₹899 (20k)</span></li>
-                  <li><span class="spec-label">Passes</span><span class="spec-val">₹129 (1-hr) · ₹1,299 (1-day)</span></li>
-                  <li><span class="spec-label">Rollover Keep-all</span><span class="spec-val">₹49 / ₹149 / ₹999 per month</span></li>
-                  <li><span class="spec-label">Team &amp; Studio</span><span class="spec-val">Pooled credits &amp; GST invoices</span></li>
-                </ul>
-              </div>
-              <a class="btn btn-light" href="#addons">Explore add-ons &amp; team packs</a>
             </article>
           </div>
 
@@ -278,15 +278,15 @@
                 <div class="inner-card">
                   <span class="pill-badge pill-badge-soft">1-Hour Pass</span>
                   <div class="stat-value mt-sm">₹129</div>
-                  <div class="stat-label">3,000 credits fair-use cap in 1 hour · Small model &amp; Hydrogen Flex</div>
+                  <div class="stat-label">Unlimited* usage in 1 hour · All partner apps &amp; models</div>
                 </div>
                 <div class="inner-card">
                   <span class="pill-badge pill-badge-soft">1-Day Pass</span>
                   <div class="stat-value mt-sm">₹1,299</div>
-                  <div class="stat-label">30,000 credits fair-use cap in 1 day · Small model &amp; Hydrogen Flex</div>
+                  <div class="stat-label">Unlimited* usage in 1 day · All partner apps &amp; models</div>
                 </div>
               </div>
-              <p class="fine-print">Passes give high short-burst usage without spending plan credits and can be bought with or without an active plan. Once the fair-use cap is reached, requests fall back to normal plan credits. No video or premium models; per-minute rate limit applies.</p>
+              <p class="fine-print">* Passes &ldquo;Unlimited*&rdquo; is subject to T&amp;C and a credit fair-use cap. Passes give high short-burst usage without spending plan credits and can be bought with or without an active plan. Once the fair-use cap is reached, requests fall back to normal plan credits; a per-minute rate limit applies.</p>
             </div>
 
             <!-- Extensions -->
@@ -303,7 +303,7 @@
                   <div class="stat-label">Entry ₹49 · Standard ₹149 · Max ₹999/mo. Keeps every rollover entry created during the plan period valid until plan expiry.</div>
                 </div>
               </div>
-              <p class="fine-print">Rollover credits normally expire after 3 days (Entry), 5 days (Standard), or 9 days (Max). Extended credits are still spent oldest first and expire when the plan ends or is cancelled.</p>
+              <p class="fine-print">Rollover credits normally expire after 3 days (Entry), 5 days (Standard), 7 days (Pro), or 9 days (Max). Extended credits are still spent oldest first and expire when the plan ends or is cancelled.</p>
             </div>
 
             <!-- Teams -->
@@ -358,7 +358,7 @@
             <span class="step-number">01</span>
             <h3>Pick a daily credit plan</h3>
             <p>
-              Choose Entry (₹499), Standard (₹2,399), or Max (₹15,799). One monthly payment gives you a daily credit limit instead of separate bills per AI tool.
+              Choose Entry (₹499), Standard (₹2,399), Pro (₹5,999), or Max (₹15,799). One monthly payment gives you a daily credit limit instead of separate bills per AI tool.
             </p>
           </article>
 
@@ -396,6 +396,7 @@
             <div class="segmented-control" role="group" aria-label="Select plan for weekly build estimates">
               <button class="seg-btn" type="button" data-week-plan="entry">Entry</button>
               <button class="seg-btn is-active" type="button" data-week-plan="standard">Standard</button>
+              <button class="seg-btn" type="button" data-week-plan="pro">Pro</button>
               <button class="seg-btn" type="button" data-week-plan="max">Max</button>
             </div>
           </div>
@@ -483,6 +484,7 @@
                 <select class="inset-input" id="cust-plan" name="plan">
                   <option value="Standard (₹2,399/mo)">Standard (₹2,399/mo)</option>
                   <option value="Entry (₹499/mo)">Entry (₹499/mo)</option>
+                  <option value="Pro (₹5,999/mo)">Pro (₹5,999/mo)</option>
                   <option value="Max (₹15,799/mo)">Max (₹15,799/mo)</option>
                   <option value="Team / Studio">Team / Studio</option>
                 </select>
